@@ -1,0 +1,71 @@
+{
+  "news": {
+    "contents": [
+      {
+        "publishedAt": "2026-12-02T00:00:00Z",
+        "id": "preview-text",
+        "title": "確認用：news・通常テキスト",
+        "body": "確認用の一行目です。\r\n二行目です。\r\n\r\n空行の後です。\n記号も文字として表示：<例> & \"引用\"\n$& {{ title }}",
+        "bodyFormat": "text"
+      },
+      {
+        "publishedAt": "2026-12-02T00:00:00Z",
+        "id": "preview-richtext",
+        "title": "確認用：news・リッチテキスト",
+        "body": "<h2>確認用の見出し</h2>\n<p><strong>太字</strong> と <em>強調</em><br>ここで改行します。</p><p></p><p>空段落の後です。<a href=\"/contact/\">お問い合わせへのリンク</a></p><ul><li>箇条書き一</li><li>箇条書き二</li></ul><ol><li>番号付きリスト</li></ol><figure><img src=\"/assets/img/representative.jpg\" alt=\"代表写真\" width=\"200\"><figcaption>画像とキャプション</figcaption></figure><pre><code>コードの一行目\nコードの二行目</code></pre>",
+        "bodyFormat": "richtext"
+      }
+    ],
+    "totalCount": 2
+  },
+  "column": {
+    "contents": [
+      {
+        "publishedAt": "2026-12-02T00:00:00Z",
+        "id": "preview-text",
+        "title": "確認用：column・通常テキスト",
+        "body": "確認用の一行目です。\r\n二行目です。\r\n\r\n空行の後です。\n記号も文字として表示：<例> & \"引用\"\n$& {{ title }}",
+        "bodyFormat": "text"
+      },
+      {
+        "publishedAt": "2026-12-02T00:00:00Z",
+        "id": "preview-richtext",
+        "title": "確認用：column・リッチテキスト",
+        "body": "<h2>確認用の見出し</h2>\n<p><strong>太字</strong> と <em>強調</em><br>ここで改行します。</p><p></p><p>空段落の後です。<a href=\"/contact/\">お問い合わせへのリンク</a></p><ul><li>箇条書き一</li><li>箇条書き二</li></ul><ol><li>番号付きリスト</li></ol><figure><img src=\"/assets/img/representative.jpg\" alt=\"代表写真\" width=\"200\"><figcaption>画像とキャプション</figcaption></figure><pre><code>コードの一行目\nコードの二行目</code></pre>",
+        "bodyFormat": "richtext"
+      }
+    ],
+    "totalCount": 2
+  },
+  "works": {
+    "contents": [
+      {
+        "publishedAt": "2026-12-02T00:00:00Z",
+        "id": "preview-text",
+        "title": "確認用：works・通常テキスト",
+        "body": "確認用の一行目です。\r\n二行目です。\r\n\r\n空行の後です。\n記号も文字として表示：<例> & \"引用\"\n$& {{ title }}",
+        "bodyFormat": "text",
+        "consultation": "確認用の一行目です。\r\n二行目です。\r\n\r\n空行の後です。\n記号も文字として表示：<例> & \"引用\"\n$& {{ title }}",
+        "consultationFormat": "text",
+        "support": "確認用の一行目です。\r\n二行目です。\r\n\r\n空行の後です。\n記号も文字として表示：<例> & \"引用\"\n$& {{ title }}",
+        "supportFormat": "text",
+        "result": "確認用の一行目です。\r\n二行目です。\r\n\r\n空行の後です。\n記号も文字として表示：<例> & \"引用\"\n$& {{ title }}",
+        "resultFormat": "text"
+      },
+      {
+        "publishedAt": "2026-12-02T00:00:00Z",
+        "id": "preview-richtext",
+        "title": "確認用：works・リッチテキスト",
+        "body": "<h2>確認用の見出し</h2>\n<p><strong>太字</strong> と <em>強調</em><br>ここで改行します。</p><p></p><p>空段落の後です。<a href=\"/contact/\">お問い合わせへのリンク</a></p><ul><li>箇条書き一</li><li>箇条書き二</li></ul><ol><li>番号付きリスト</li></ol><figure><img src=\"/assets/img/representative.jpg\" alt=\"代表写真\" width=\"200\"><figcaption>画像とキャプション</figcaption></figure><pre><code>コードの一行目\nコードの二行目</code></pre>",
+        "bodyFormat": "richtext",
+        "consultation": "<h2>確認用の見出し</h2>\n<p><strong>太字</strong> と <em>強調</em><br>ここで改行します。</p><p></p><p>空段落の後です。<a href=\"/contact/\">お問い合わせへのリンク</a></p><ul><li>箇条書き一</li><li>箇条書き二</li></ul><ol><li>番号付きリスト</li></ol><figure><img src=\"/assets/img/representative.jpg\" alt=\"代表写真\" width=\"200\"><figcaption>画像とキャプション</figcaption></figure><pre><code>コードの一行目\nコードの二行目</code></pre>",
+        "consultationFormat": "richtext",
+        "support": "<h2>確認用の見出し</h2>\n<p><strong>太字</strong> と <em>強調</em><br>ここで改行します。</p><p></p><p>空段落の後です。<a href=\"/contact/\">お問い合わせへのリンク</a></p><ul><li>箇条書き一</li><li>箇条書き二</li></ul><ol><li>番号付きリスト</li></ol><figure><img src=\"/assets/img/representative.jpg\" alt=\"代表写真\" width=\"200\"><figcaption>画像とキャプション</figcaption></figure><pre><code>コードの一行目\nコードの二行目</code></pre>",
+        "supportFormat": "richtext",
+        "result": "<h2>確認用の見出し</h2>\n<p><strong>太字</strong> と <em>強調</em><br>ここで改行します。</p><p></p><p>空段落の後です。<a href=\"/contact/\">お問い合わせへのリンク</a></p><ul><li>箇条書き一</li><li>箇条書き二</li></ul><ol><li>番号付きリスト</li></ol><figure><img src=\"/assets/img/representative.jpg\" alt=\"代表写真\" width=\"200\"><figcaption>画像とキャプション</figcaption></figure><pre><code>コードの一行目\nコードの二行目</code></pre>",
+        "resultFormat": "richtext"
+      }
+    ],
+    "totalCount": 2
+  }
+}
