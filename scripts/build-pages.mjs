@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { renderCmsBody } from "./render-cms-body.mjs";
 
 const root = path.resolve(".");
 const dataDir = path.join(root, "assets/data");
@@ -21,12 +20,9 @@ async function readTemplate(file) {
 }
 
 function applyTemplate(template, values) {
-  // Callback replacement keeps $&, $`, $' and template-like CMS text literal.
-  return template.replace(/{{ (\w+) }}/g, (placeholder, key) => values[key] ?? placeholder);
-}
-
-function renderField(item, field = "body") {
-  return renderCmsBody(item[field], item[`${field}Format`]);
+  return Object.entries(values).reduce((acc, [key, value]) => {
+    return acc.replaceAll(`{{ ${key} }}`, value ?? "");
+  }, template);
 }
 
 async function ensureDir(dir) {
@@ -72,7 +68,7 @@ async function buildNews() {
       date,
       page_url: pageUrl,
       eyecatch_html: buildEyecatchHtml(eyecatchUrl, title),
-      body_html: renderField(item) || "<p>本文を追加してください。</p>",
+      body_html: item.body || "<p>本文を追加してください。</p>",
     });
 
     await fs.writeFile(path.join(outDir, "index.html"), html, "utf-8");
@@ -107,7 +103,7 @@ async function buildBlog() {
       page_url: pageUrl,
       category_label: categoryName ? ` / ${categoryName}` : "",
       eyecatch_html: buildEyecatchHtml(eyecatchUrl, title),
-      body_html: renderField(item) || "<p>本文を追加してください。</p>",
+      body_html: item.body || "<p>本文を追加してください。</p>",
     });
 
     await fs.writeFile(path.join(outDir, "index.html"), html, "utf-8");
@@ -148,9 +144,8 @@ async function buildWorks() {
       ? `<div class="works-eyecatch"><div class="container"><img src="${eyecatchUrl}" alt="${title}" loading="lazy"></div></div>`
       : "";
 
-    // 各本文欄の改行とリッチテキストを共通処理で扱う。
-    function sectionHtml(label, field) {
-      const content = renderField(item, field);
+    // リッチテキストフィールドのラッパー（未設定なら空）
+    function sectionHtml(label, content) {
       if (!content) return "";
       return `<div class="works-section"><h3 class="works-section-title">${label}</h3><div class="content">${content}</div></div>`;
     }
@@ -169,10 +164,10 @@ async function buildWorks() {
       page_url: pageUrl,
       category_tag_html: categoryTagHtml,
       eyecatch_html: eyecatchHtml,
-      consultation_html: sectionHtml("ご相談の経緯", "consultation"),
-      support_html: sectionHtml("弊所でサポートした内容", "support"),
-      result_html: sectionHtml("サポートの成果", "result"),
-      body_html: item.body ? `<div class="content">${renderField(item)}</div>` : "",
+      consultation_html: sectionHtml("ご相談の経緯", item.consultation),
+      support_html: sectionHtml("弊所でサポートした内容", item.support),
+      result_html: sectionHtml("サポートの成果", item.result),
+      body_html: item.body ? `<div class="content">${item.body}</div>` : "",
     });
 
     await fs.writeFile(path.join(outDir, "index.html"), html, "utf-8");
