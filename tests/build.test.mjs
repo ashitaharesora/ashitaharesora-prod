@@ -8,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import { parse } from "parse5";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const designReference = JSON.parse(await fs.readFile(new URL("./fixtures/design-reference.json", import.meta.url)));
 const nodes = node => [node, ...(node.childNodes ?? []).flatMap(nodes)];
 const text = node => node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(text).join("");
 const hasClass = (node, name) => node.attrs?.some(attr => attr.name === "class" && attr.value.split(/\s+/).includes(name));
@@ -79,6 +80,10 @@ globalThis.fetch = async (url, options) => {
     for (const [pathname, html] of generated) assert.equal(await fs.readFile(path.join(temp, pathname, "index.html"), "utf8"), html);
     for (const file of [".github/workflows/deploy-pages.yml", ".github/workflows/deploy.yml", "CNAME", "robots.txt", "sitemap.xml", "contact/index.html"]) {
       assert.equal(await fs.readFile(path.join(temp, file), "utf8"), await fs.readFile(path.join(root, file), "utf8"), file);
+    }
+    // The CMS build must not rewrite any existing page or its SVG markup.
+    for (const file of designReference.versionedHtmlFiles) {
+      assert.equal(await fs.readFile(path.join(temp, file), "utf8"), await fs.readFile(path.join(root, file), "utf8"), `${file}: changed during build`);
     }
   } finally {
     await fs.rm(temp, { recursive: true, force: true });
