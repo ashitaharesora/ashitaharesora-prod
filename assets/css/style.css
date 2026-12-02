@@ -2990,6 +2990,15 @@ main {
   gap: 48px;
 }
 
+/* CMS記事本文全体を中央に揃え、共通コンテナの左右余白は維持する。 */
+.container.works-detail-body {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  text-align: left;
+}
+
 .works-section {
   border-left: 1px solid var(--text);
   padding-left: 20px;
