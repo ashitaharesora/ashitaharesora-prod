@@ -7,8 +7,5 @@
     "build:pages": "node scripts/build-pages.mjs",
     "apply:head": "node scripts/apply-head-analytics.mjs",
     "build": "npm run fetch:cms && npm run build:pages && npm run apply:head"
-  },
-  "dependencies": {
-    "parse5": "7.3.0"
   }
 }
