@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { escapeHtml, renderCmsBody, safeUrl } from "./cms-content.mjs";
 
 const root = path.resolve(".");
 const dataDir = path.join(root, "assets/data");
@@ -21,18 +20,9 @@ async function readTemplate(file) {
 }
 
 function applyTemplate(template, values) {
-  // One pass and a callback keep CMS text such as $& or {{ title }} literal.
-  return template.replace(/{{ (\w+) }}/g, (match, key) => values[key] ?? match);
-}
-
-function getSlug(item) {
-  const slug = String(item.slug || item.id || "");
-  if (slug && !/^[\p{L}\p{N}_-]+$/u.test(slug)) throw new Error("CMS記事のslugが不正です。");
-  return slug;
-}
-
-function bodyHtml(item, field = "body") {
-  return renderCmsBody(item[field], item[`${field}Format`]);
+  return Object.entries(values).reduce((acc, [key, value]) => {
+    return acc.replaceAll(`{{ ${key} }}`, value ?? "");
+  }, template);
 }
 
 async function ensureDir(dir) {
@@ -49,9 +39,8 @@ function getEyecatchUrl(item) {
 
 /** アイキャッチ画像HTML（未設定なら空文字） */
 function buildEyecatchHtml(url, alt) {
-  const src = safeUrl(url, { image: true });
-  if (!src) return "";
-  return `<div class="article-eyecatch"><div class="container"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy"></div></div>`;
+  if (!url) return "";
+  return `<div class="article-eyecatch"><div class="container"><img src="${url}" alt="${alt}" loading="lazy"></div></div>`;
 }
 
 // ---- お知らせ詳細ページを生成 ----
@@ -60,7 +49,7 @@ async function buildNews() {
   const template = await readTemplate("news-detail.html");
 
   for (const item of data.contents ?? []) {
-    const slug = getSlug(item);
+    const slug = item.slug || item.id;
     if (!slug) continue;
 
     const outDir = path.join(root, "news", slug);
@@ -73,13 +62,13 @@ async function buildNews() {
     const pageUrl = buildPageUrl(`/news/${slug}/`);
 
     const html = applyTemplate(template, {
-      seo_title: escapeHtml(item.seoTitle || title),
-      title: escapeHtml(title),
-      description: escapeHtml(item.seoDescription || item.excerpt || title),
-      date: escapeHtml(date),
-      page_url: escapeHtml(pageUrl),
+      seo_title: item.seoTitle || title,
+      title,
+      description: item.seoDescription || item.excerpt || title,
+      date,
+      page_url: pageUrl,
       eyecatch_html: buildEyecatchHtml(eyecatchUrl, title),
-      body_html: bodyHtml(item) || "<p>本文を追加してください。</p>",
+      body_html: item.body || "<p>本文を追加してください。</p>",
     });
 
     await fs.writeFile(path.join(outDir, "index.html"), html, "utf-8");
@@ -93,7 +82,7 @@ async function buildBlog() {
   const template = await readTemplate("blog-detail.html");
 
   for (const item of data.contents ?? []) {
-    const slug = getSlug(item);
+    const slug = item.slug || item.id;
     if (!slug) continue;
 
     const outDir = path.join(root, "column", slug);
@@ -107,14 +96,14 @@ async function buildBlog() {
     const pageUrl = buildPageUrl(`/column/${slug}/`);
 
     const html = applyTemplate(template, {
-      seo_title: escapeHtml(item.seoTitle || title),
-      title: escapeHtml(title),
-      description: escapeHtml(item.seoDescription || item.excerpt || title),
-      date: escapeHtml(date),
-      page_url: escapeHtml(pageUrl),
-      category_label: categoryName ? ` / ${escapeHtml(categoryName)}` : "",
+      seo_title: item.seoTitle || title,
+      title,
+      description: item.seoDescription || item.excerpt || title,
+      date,
+      page_url: pageUrl,
+      category_label: categoryName ? ` / ${categoryName}` : "",
       eyecatch_html: buildEyecatchHtml(eyecatchUrl, title),
-      body_html: bodyHtml(item) || "<p>本文を追加してください。</p>",
+      body_html: item.body || "<p>本文を追加してください。</p>",
     });
 
     await fs.writeFile(path.join(outDir, "index.html"), html, "utf-8");
@@ -128,7 +117,7 @@ async function buildWorks() {
   const template = await readTemplate("works-detail.html");
 
   for (const item of data.contents ?? []) {
-    const slug = getSlug(item);
+    const slug = item.slug || item.id;
     if (!slug) continue;
 
     const outDir = path.join(root, "works", slug);
@@ -147,16 +136,16 @@ async function buildWorks() {
     const categoryLabel = categoryName || "支援事例";
 
     // カテゴリタグHTML（詳細ページ用）
-    const categoryTagHtml = `<div class="post-card-tags" style="margin-top:10px"><span class="post-tag">${escapeHtml(categoryLabel)}</span></div>`;
+    const categoryTagHtml = `<div class="post-card-tags" style="margin-top:10px"><span class="post-tag">${categoryLabel}</span></div>`;
 
     // アイキャッチ画像HTML（getEyecatchUrl と同じロジック）
-    const eyecatchUrl = safeUrl(getEyecatchUrl(item), { image: true });
+    const eyecatchUrl = getEyecatchUrl(item);
     const eyecatchHtml = eyecatchUrl
-      ? `<div class="works-eyecatch"><div class="container"><img src="${escapeHtml(eyecatchUrl)}" alt="${escapeHtml(title)}" loading="lazy"></div></div>`
+      ? `<div class="works-eyecatch"><div class="container"><img src="${eyecatchUrl}" alt="${title}" loading="lazy"></div></div>`
       : "";
 
-    function sectionHtml(label, field) {
-      const content = bodyHtml(item, field);
+    // リッチテキストフィールドのラッパー（未設定なら空）
+    function sectionHtml(label, content) {
       if (!content) return "";
       return `<div class="works-section"><h3 class="works-section-title">${label}</h3><div class="content">${content}</div></div>`;
     }
@@ -168,17 +157,17 @@ async function buildWorks() {
     const pageUrl = buildPageUrl(`/works/${slug}/`);
 
     const html = applyTemplate(template, {
-      seo_title: escapeHtml(item.seoTitle || title),
-      title: escapeHtml(title),
-      description: escapeHtml(description),
-      date: escapeHtml(date),
-      page_url: escapeHtml(pageUrl),
+      seo_title: item.seoTitle || title,
+      title,
+      description,
+      date,
+      page_url: pageUrl,
       category_tag_html: categoryTagHtml,
       eyecatch_html: eyecatchHtml,
-      consultation_html: sectionHtml("ご相談の経緯", "consultation"),
-      support_html: sectionHtml("弊所でサポートした内容", "support"),
-      result_html: sectionHtml("サポートの成果", "result"),
-      body_html: item.body ? `<div class="content">${bodyHtml(item)}</div>` : "",
+      consultation_html: sectionHtml("ご相談の経緯", item.consultation),
+      support_html: sectionHtml("弊所でサポートした内容", item.support),
+      result_html: sectionHtml("サポートの成果", item.result),
+      body_html: item.body ? `<div class="content">${item.body}</div>` : "",
     });
 
     await fs.writeFile(path.join(outDir, "index.html"), html, "utf-8");
