@@ -3,9 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "fetch:cms": "node scripts/fetch-microcms.js",
     "build:pages": "node scripts/build-pages.mjs",
     "apply:head": "node scripts/apply-head-analytics.mjs",
     "build": "npm run fetch:cms && npm run build:pages && npm run apply:head"
+  },
+  "dependencies": {
+    "parse5": "7.3.0"
   }
 }
