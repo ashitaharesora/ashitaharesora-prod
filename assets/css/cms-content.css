@@ -1,0 +1,23 @@
+/* Loaded by CMS detail templates only; shared layout CSS remains unchanged. */
+.cms-article-content .cms-body[data-cms-format="text"] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cms-article-content .cms-body[data-cms-format="richtext"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cms-article-content .cms-body[data-cms-format="richtext"] p:empty {
+  min-height: 1.8em;
+}
+
+.cms-article-content .cms-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cms-article-content .cms-body pre {
+  white-space: pre-wrap;
+}
