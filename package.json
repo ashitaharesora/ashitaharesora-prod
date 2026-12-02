@@ -8,7 +8,8 @@
     "apply:head": "node scripts/apply-head-analytics.mjs",
     "build": "npm run fetch:cms && npm run build:pages && npm run apply:head",
     "test:design": "node --test tests/design.test.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node scripts/local-preview.mjs"
   },
   "dependencies": {
     "parse5": "7.3.0"
