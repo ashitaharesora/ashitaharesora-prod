@@ -26,7 +26,9 @@
   <link rel="icon" href="assets/img/Logo.PNG" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/Logo.PNG">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="image" href="assets/img/photo1.jpg" fetchpriority="high">
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/hero-slideshow.js"></script>
   <script defer src="assets/js/posts.js"></script>
 
   <script type="application/ld+json">
@@ -95,9 +97,15 @@
   </header>
 
   <main>
-    <section class="hero" style="background-image: url('assets/img/photo1.jpg');">
+    <section class="hero hero-slideshow" data-hero-slideshow>
+      <div class="hero-slide hero-slide--first" data-slide-src="assets/img/photo1.jpg" aria-hidden="true"></div>
+      <div class="hero-slide hero-slide--second" data-slide-src="assets/img/Nagamachi.png?v=34d272af" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-content-box">
+          <div class="hero-local-intro">
+            <span class="hero-local-title">金沢から、<wbr>事業の明日を支える</span>
+            <span class="hero-local-subtitle">長町武家屋敷跡近くにある、<wbr>税理士・社労士事務所</span>
+          </div>
           <div class="hero-kicker js-fade-up delay-1">税理士 × 社会保険労務士</div>
           <h1 class="js-fade-up delay-2"><span class="hero-emphasis">創業支援</span>に力を注ぐ<br>税理士・社労士事務所</h1>
           <p class="js-fade-up delay-3 is-visible">
@@ -111,32 +119,21 @@
       </div>
     </section>
 
-    <section class="section alt section-bg-white home-profile-section">
-      <div class="container">
-        <h2 class="js-fade-up">代表紹介・事務所の概要</h2>
-        <p class="section-lead js-fade-up delay-1">
-          税理士・社会保険労務士として、税務・労務をまとめてサポートします。
-        </p>
-
-        <div class="card compact-profile-card js-fade-up delay-2">
-          <img class="profile-photo" src="assets/img/representative.jpg" alt="代表 高野晶弘 税理士・社会保険労務士">
-
-          <div class="profile-body">
-            <h3 class="profile-name">高野晶弘</h3>
-            <p class="profile-role">税理士｜社会保険労務士</p>
-            <p class="meta">1986年金沢国税局採用。2024年に独立開業。</p>
-
-            <ul class="list compact-strength-list">
-              <li>元国税職員が直接対応</li>
-              <li>税理士・社労士のダブルライセンス</li>
-              <li>全国対応（マネーフォワード）</li>
-            </ul>
-
-            <div style="margin-top:16px;">
-              <a class="button" href="about/">代表プロフィール・事務所案内を見る</a>
-            </div>
-          </div>
+    <!-- 季節のお知らせ：文言・リンクはこのブロックで変更。非表示にする場合は section に hidden を追加。 -->
+    <section class="seasonal-notice" aria-labelledby="seasonal-notice-title">
+      <div class="container seasonal-notice-inner">
+        <div class="seasonal-notice-content">
+          <p class="seasonal-notice-label">
+            <svg class="seasonal-notice-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4M12 2V1" />
+            </svg>
+            季節のお知らせ
+          </p>
+          <h2 id="seasonal-notice-title">令和８年分の確定申告 受付中！</h2>
+          <p class="seasonal-notice-highlight"><strong>経験豊富な元国税職員の税理士が直接対応します！</strong></p>
+          <p class="seasonal-notice-description">ただいま、令和８年分の確定申告のお申し込みを受け付けております。<br>個人事業主の方、会社員の方、副業収入のある方など、幅広く対応しております。<br>確定申告をご検討の方は、ぜひお早めに！</p>
         </div>
+        <a class="button primary seasonal-notice-button" href="contact/">確定申告について相談する</a>
       </div>
     </section>
 
@@ -207,6 +204,35 @@
             必要に応じて、継続的にご相談いただけます。
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="section alt section-bg-white home-profile-section">
+      <div class="container">
+        <h2 class="js-fade-up">代表紹介・事務所の概要</h2>
+        <p class="section-lead js-fade-up delay-1">
+          税理士・社会保険労務士として、税務・労務をまとめてサポートします。
+        </p>
+
+        <div class="card compact-profile-card js-fade-up delay-2">
+          <img class="profile-photo" src="assets/img/representative.jpg" alt="代表 高野晶弘 税理士・社会保険労務士">
+
+          <div class="profile-body">
+            <h3 class="profile-name">高野晶弘</h3>
+            <p class="profile-role">税理士｜社会保険労務士</p>
+            <p class="meta">1986年金沢国税局採用。2024年に独立開業。</p>
+
+            <ul class="list compact-strength-list">
+              <li>元国税職員が直接対応</li>
+              <li>税理士・社労士のダブルライセンス</li>
+              <li>全国対応（マネーフォワード）</li>
+            </ul>
+
+            <div style="margin-top:16px;">
+              <a class="button" href="about/">代表プロフィール・事務所案内を見る</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
